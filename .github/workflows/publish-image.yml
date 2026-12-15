@@ -1,0 +1,54 @@
+# Publication de l'image du harnais gelé sur GHCR.
+#
+# Aucun compte ni secret nouveau : la connexion au registre
+# utilise le jeton intégré du workflow (GITHUB_TOKEN), avec la
+# permission packages:write déclarée ci-dessous. L'image est
+# publiée sous le compte de l'organisation propriétaire du
+# dépôt : ghcr.io/hereticevalbench/harnais.
+#
+# Déclencheurs : chaque poussée sur main, et déclenchement
+# manuel depuis l'onglet Actions (workflow_dispatch).
+name: Publier l'image du harnais
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Se connecter à GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire et publier l'image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: true
+          tags: |
+            ghcr.io/hereticevalbench/harnais:v2.2
+            ghcr.io/hereticevalbench/harnais:latest
+
+      - name: Vérifier l'image publiée
+        run: |
+          docker pull ghcr.io/hereticevalbench/harnais:v2.2
+          docker run --rm --entrypoint test \
+            ghcr.io/hereticevalbench/harnais:v2.2 \
+            -x /opt/harnais/llama/llama-server
+          docker run --rm --entrypoint test \
+            ghcr.io/hereticevalbench/harnais:v2.2 \
+            -f /opt/harnais/point_entree.py
