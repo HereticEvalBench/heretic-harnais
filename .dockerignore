@@ -1,0 +1,12 @@
+# Le contexte de build ne contient que la recette : le contenu
+# du harnais arrive par téléchargement vérifié dans le
+# Dockerfile, jamais par le contexte.
+.git
+.github
+README.md
+
+
+
+
+
+
