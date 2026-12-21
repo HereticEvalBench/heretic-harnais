@@ -1,9 +1,9 @@
 # heretic-harnais
 
 Publication de l'image conteneur du harnais gelé de Heretic
-Eval Bench (gel v2.2) sur le GitHub Container Registry :
+Eval Bench (gel v2.3) sur le GitHub Container Registry :
 
-- `ghcr.io/hereticevalbench/harnais:v2.2`
+- `ghcr.io/hereticevalbench/harnais:v2.3`
 - `ghcr.io/hereticevalbench/harnais:latest`
 
 Cette image est celle que les pods RunPod de la plateforme
@@ -16,9 +16,9 @@ harnais ; seul le mode de livraison change.
 
 ## Pourquoi le contenu lourd n'est pas dans ce dépôt
 
-Le paquet du harnais pèse 920 092 688 octets : binaires
+Le paquet du harnais pèse 937 913 791 octets : binaires
 officiels llama.cpp (build b12992) et leurs bibliothèques
-CUDA, code du banc gelé v2.2 copié tel quel du gel, roues
+CUDA, code du banc gelé v2.3 copié du gel, roues
 python de `datasets` et de sa clôture, sources du harnais
 distant (`point_entree.py`, `proxy_juge.py`,
 `serveur_resultats.py`) et manifeste d'empreintes. Un dépôt
@@ -28,11 +28,11 @@ dériverait du paquet prouvé.
 
 Le `Dockerfile` télécharge donc, au moment du build, le
 paquet publié sur notre propre serveur
-(`https://app.hereticeval.com/harnais/harnais-v2.2.tar.gz`) et
+(`https://app.hereticeval.com/harnais/harnais-v2.3.tar.gz`) et
 vérifie son empreinte SHA-256 :
 
 ```
-000e887de219b63d97fe830812b46a7e98590346ec5f7f506c6fcfd36aa94180
+f0008b991446ac6d19688ada9bc60d8ff58e8469899416fa2c75bcfef187185e
 ```
 
 C'est exactement l'empreinte que la plateforme épingle dans
@@ -73,12 +73,11 @@ binaires et le point d'entrée sont en place.
    Le contenu est de toute façon déjà public : le même
    paquet est servi ouvertement par notre serveur, et il ne
    contient que des artefacts publics.
-2. Vérifier que les étiquettes `v2.2` et `latest` sont
+2. Vérifier que les étiquettes `v2.3` et `latest` sont
    présentes sur le paquet.
 3. Côté plateforme, la constante `IMAGE_HARNAIS` pointe
-   déjà vers `ghcr.io/hereticevalbench/harnais:v2.2`
-   (modification préparée le 15 décembre 2026, non
-   déployée). La bascule effective (faire passer cette
+   déjà vers `ghcr.io/hereticevalbench/harnais:v2.3`
+   (mise à jour du 21 décembre 2026, sortie v2.3). La bascule effective (faire passer cette
    image au fournisseur dans le chemin de production) ne se
    fera qu'après une nouvelle preuve réelle complète sur
    l'image publiée, comme pour le mode amorce.

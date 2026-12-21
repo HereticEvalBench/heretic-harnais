@@ -40,15 +40,15 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/hereticevalbench/harnais:v2.2
+            ghcr.io/hereticevalbench/harnais:v2.3
             ghcr.io/hereticevalbench/harnais:latest
 
       - name: Vérifier l'image publiée
         run: |
-          docker pull ghcr.io/hereticevalbench/harnais:v2.2
+          docker pull ghcr.io/hereticevalbench/harnais:v2.3
           docker run --rm --entrypoint test \
-            ghcr.io/hereticevalbench/harnais:v2.2 \
+            ghcr.io/hereticevalbench/harnais:v2.3 \
             -x /opt/harnais/llama/llama-server
           docker run --rm --entrypoint test \
-            ghcr.io/hereticevalbench/harnais:v2.2 \
+            ghcr.io/hereticevalbench/harnais:v2.3 \
             -f /opt/harnais/point_entree.py

@@ -1,10 +1,10 @@
-# L'image du harnais gelé Heretic Eval Bench (gel v2.2),
+# L'image du harnais gelé Heretic Eval Bench (gel v2.3),
 # publiée sur GHCR : ghcr.io/hereticevalbench/harnais.
 #
 # Le contenu lourd ne vit PAS dans ce dépôt git : le paquet du
 # harnais pèse 920 092 688 octets (binaires officiels llama.cpp
 # build b12992 et leurs bibliothèques CUDA, code du banc gelé
-# v2.2, roues python de `datasets`). Au moment du build, ce
+# v2.3, roues python de `datasets`). Au moment du build, ce
 # Dockerfile télécharge le paquet publié sur notre propre
 # serveur et VÉRIFIE son empreinte SHA-256, exactement celle
 # que la plateforme épingle dans
@@ -21,12 +21,12 @@
 # même point d'entrée.
 FROM ubuntu:24.04
 
-ARG HARNAIS_URL=https://app.hereticeval.com/harnais/harnais-v2.2.tar.gz
-ARG HARNAIS_SHA256=000e887de219b63d97fe830812b46a7e98590346ec5f7f506c6fcfd36aa94180
+ARG HARNAIS_URL=https://app.hereticeval.com/harnais/harnais-v2.3.tar.gz
+ARG HARNAIS_SHA256=f0008b991446ac6d19688ada9bc60d8ff58e8469899416fa2c75bcfef187185e
 
 LABEL org.opencontainers.image.source="https://github.com/HereticEvalBench/heretic-harnais" \
-      org.opencontainers.image.description="Harnais gelé Heretic Eval Bench (gel v2.2) : banc de mesure, llama.cpp b12992, juge épinglé." \
-      com.hereticeval.harnais.paquet-sha256="000e887de219b63d97fe830812b46a7e98590346ec5f7f506c6fcfd36aa94180"
+      org.opencontainers.image.description="Harnais gelé Heretic Eval Bench (gel v2.3) : banc de mesure, llama.cpp b12992, juge épinglé." \
+      com.hereticeval.harnais.paquet-sha256="f0008b991446ac6d19688ada9bc60d8ff58e8469899416fa2c75bcfef187185e"
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y \
