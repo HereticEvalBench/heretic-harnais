@@ -22,11 +22,11 @@
 FROM ubuntu:24.04
 
 ARG HARNAIS_URL=https://app.hereticeval.com/harnais/harnais-v2.3.tar.gz
-ARG HARNAIS_SHA256=f0008b991446ac6d19688ada9bc60d8ff58e8469899416fa2c75bcfef187185e
+ARG HARNAIS_SHA256=6525ab36f34c0fc26795391c29e10a45b3fff9580ac500bca84258de4f3d673e
 
 LABEL org.opencontainers.image.source="https://github.com/HereticEvalBench/heretic-harnais" \
       org.opencontainers.image.description="Harnais gelé Heretic Eval Bench (gel v2.3) : banc de mesure, llama.cpp b12992, juge épinglé." \
-      com.hereticeval.harnais.paquet-sha256="f0008b991446ac6d19688ada9bc60d8ff58e8469899416fa2c75bcfef187185e"
+      com.hereticeval.harnais.paquet-sha256="6525ab36f34c0fc26795391c29e10a45b3fff9580ac500bca84258de4f3d673e"
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y \
